@@ -21,7 +21,7 @@ public class CalculadoraTest {
 		calc = new Calculadora();
 	}
 	
-	@DisplayName("Testa a soma de dois números")
+	@DisplayName("Testa a soma de dois nï¿½meros")
 	@Test
 	public void testSomaDoisNumeros() {
 		int soma = calc.soma(4, 5);		
@@ -38,7 +38,7 @@ public class CalculadoraTest {
 	public void testDivisaoPorZero() {
 		try {
 			int divisao = calc.divisao(8, 0);
-			fail("Exceção não lançada");
+			fail("Exceï¿½ï¿½o nï¿½o lanï¿½ada");
 		}catch (ArithmeticException e) {
 			assertEquals("/ by zero", e.getMessage());
 		}		
@@ -48,6 +48,41 @@ public class CalculadoraTest {
 	public void testDivisaoPorZeroComAssertThrows() {
 		assertThrows(ArithmeticException.class,
 				() -> calc.divisao(8, 0));
+	}
+	@Test
+	public void testSoma() {
+		int soma = calc.soma(23, 5);
+		assertEquals(28, soma);
+	}
+	@Test
+	public void testSubtracao() {
+		int subtracao = calc.subtracao(23, 5);
+		assertEquals(18, subtracao);
+	}
+	@Test
+	public void testMultiplicacao() {
+		int multiplicacao = calc.multiplicacao(23, 5);
+		assertEquals(115, multiplicacao);
+	}
+	@Test
+	public void testDivisao() {
+		int divisao = calc.divisao(20, 5);
+		assertEquals(4, divisao);
+	}
+	@Test
+	public void testSomatoria() {
+		int somatoria = calc.somatoria(3);
+		assertEquals(6, somatoria);
+				
+	}
+	@Test
+	public void testEhPositivo() {
+		assertTrue(calc.ehPositivo(23));
+	}
+	@Test
+	public void testCompara() {
+		assertEquals(0, calc.compara(23, 23));
+		assertEquals(1, calc.compara(23, 22));
 	}
 
 }
